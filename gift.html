@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romantic Birthday Surprise 💖</title>
+    <style>
+        :root {
+            --primary-pink: #ff85a1;
+            --soft-pink: #fbb1bd;
+            --bg-color: #E0FFFF;
+            --text-color: #5d5d5d;
+            --accent-gold: #d4af37;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts Background */
+        .heart {
+            position: absolute;
+            color: var(--primary-pink);
+            font-size: 20px;
+            animation: float 4s linear infinite;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .hidden { display: none !important; }
+
+        /* First Page: 3 Gift Boxes */
+        .gift-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .gift-wrapper {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gift-wrapper:hover { transform: scale(1.1); }
+
+        .gift-icon {
+            font-size: 80px;
+            display: block;
+        }
+
+        .gift-label {
+            display: block;
+            margin-top: 10px;
+            color: var(--primary-pink);
+            font-weight: bold;
+            font-size: 14px;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+        }
+
+        /* Second Page: Card Frame */
+        .card-frame {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 133, 161, 0.2);
+            border: 6px double var(--soft-pink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .card-content {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            gap: 25px;
+            text-align: left;
+        }
+
+        .card-img-frame {
+            position: relative;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+        }
+
+        .card-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-text {
+            flex: 1;
+            color: var(--text-color);
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .back-btn {
+            margin-top: 25px;
+            padding: 10px 25px;
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover { background-color: #ff5e84; }
+        /* Responsive Mobile */
+        @media (max-width: 600px) {
+            .card-content { flex-direction: column; text-align: center; }
+            .card-img { width: 200px; height: 200px; }
+            .gift-icon { font-size: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="container">
+        <h1 style="color: var(--primary-pink); text-shadow: 1px 1px white;">Choose Your Gift 🎁</h1>
+         <p style="color: #2F4F4F;">Happy birthday prr nww🍓</p>
+        
+        <p style="color: #2F4F4F;">ပုံးလေးတွေကို တစ်ခုချင်းနှိပ်ကြည့်ပါဦးနော်</p>
+        
+        <div class="gift-container">
+            <div class="gift-wrapper" onclick="openGift(0)">
+                <span class="gift-icon">🎁</span>
+                <span class="gift-label">Box 1</span>
+            </div>
+            <div class="gift-wrapper" onclick="openGift(1)">
+                <span class="gift-icon">🎀</span>
+                <span class="gift-label">Box 2</span>
+            </div>
+            <div class="gift-wrapper" onclick="openGift(2)">
+                <span class="gift-icon">💝</span>
+                <span class="gift-label">Box 3</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="page2" class="container hidden">
+        <div class="card-frame">
+            <div class="card-content">
+                <div class="card-img-frame">
+                    <img id="display-img" src="" alt="photo" class="card-img">
+                </div>
+                <div class="card-text">
+                    <p id="display-wish"></p>
+                </div>
+            </div>
+            <button class="back-btn" onclick="goBack()">နောက်ထပ်ပုံးဖွင့်မယ် ➔</button>
+        </div>
+    </div>
+
+    <script>
+        
+        const giftData = [
+            {
+                img: "1.jpg", 
+                wish: "<b> Wish You</b><br>ချစ်ရတဲ့သူငယ်ချင်းလေးရေ 17နှစ်ပြည့်မွေးနေ့မှစပြီးနောက်နှစ်ပေါင်းများစွာ လိုအင်ဆန္ဒပြည့်ဝကျန်းမာပြီးချစ်ရသူတွေနဲ့ပျော်ရွှင်စွာဖြတ်သန်းနိုင်ပါစေ"
+            },
+            {
+                img: "2.jpg", 
+                wish: "<b> For You</b><br>ဆုံတွေ့ခဲ့တာမကြာသေးဘူးဆိုပေမဲ့ နင့်အပေါ်ထားတဲ့ငါ့ရဲ့အချစ်တွေကသူငယ်ချင်းအချစ်ထက်ပိုနေမိပါတယ် မဖြစ်နိုင်မှန်းလဲသိရဲ့နဲ့ နင်များစိတ်ပြောင်းပီးပြန်ချစ်လာမလားဆိုတဲ့အတွေးနဲ့ကပ်တွယ်မိနေတယ် ငါလေသိလားနင့်ကိုခုလိုကပ်တွယ်နေတော့ မာနမရှိဘူးလားဦးနှောက်မရှိဘူးလားလို့ထင်ချင်ထင်ကြမှာပဲ သိသိကြီးနဲ့ရှေ့ဆက်တိုးမိနေမိ ဘာလို့လဲဆိုတော့ငါလေနင့်ကိုအရမ်းချစ်လို့  နင်လဲသိပါတယ်ငါနင့်ကိုချစ်တယ်ဆိုတာ ငါမှာအရမ်းခံစားခဲ့ရတာ ဘာပဲဖြစ်ဖြစ်လေ နင်ပျော်နေတာမြင်ရတော့ငါလဲအရမ်းပျော်တယ် နင့်ကြောင့်လဲငါပျော်ခဲ့ရပါတယ် ငါ့အနားရှိနေပေးခဲ့တွက်လဲနင့်ကိုအရမ်းကျေးဇူးတင်ပါတယ် နင်ကောင်လေးရှိခဲ့ရင်လဲပျော်ရွှင်စွာဖြတ်သန်းနိုင်ပါစေနော် ငါတိုကတဖက်သတ်ချစ်ရတဲ့သူဆိုတော့ ဟိုးအဝေကနေပဲပြုံးပြုံးကြီးကြည့်နေဖို့ပဲတတ်နိုင်တော့ ငါ့နှလုံးသားထဲမှာနင်ကနေရာယူထားပီးသားဖစ်နေတယ် နင်ဘက်ကသူငယ်ချင်းဆိုပေမဲ့ ငါဘက်ကတော့သူငယ်ချင်းအဆင့်ထက်ပိုနေမိတယ် ငါလေနင့်ကိုချစ်တယ်🥺"
+            },
+            {
+                img: "3.jpg",
+                wish: "<b> Promise</b><br>နောက်ဆိုရင်ငါနင့်နားရှိနေနိုင်မှာမဟုတော့ဘူး ငါ့နှလုံးသားထဲမှာတော့နင့်ကိုအမြဲသတိရနေမှာ ဘာလိုဆိုနင်ကငါ့ဘဝမှာပထမဆုံးငါcrushခဲ့ရတဲ့သူလေးဖစ်နေလို ငါအချစ်ငတ်နေချိန်မှာနင့်ဘက်ကမချစ်ပဲနဲ့ချစ်သလိုလေးဂရုစိုက်ကြင်နာပြပေးတာတွေကိုရခဲ့လိုငါအရမ်းပျော်ခဲ့ရတာ နင့်ဆီကစာတလုံးရရင်တောင်ငါမှာပျော်နေမိတယ် နင်နဲ့စကားပြောနေရရင်ငါအရာအားလုံးမေ့သွားပီးပြုံးစိစိဖစ်ခဲ့ရတဲ့အချိန်ကိုငါမမေ့ဘူး နင်အကြိမ်ကြိမ်ငြင်းလိုနာကျင်ခဲ့ရပေမဲ့ငါနင့်ကိုချစ်တယ် ငါနင့်အချစ်ကိုရချင်တယ် ငါဒီစာရေးနေတဲ့အချိန်တုန်းကဆိုရင်ငါမျက်ရည်တောင်ဝဲတယ် နင့်ကိုမှငါကရူးရူးမူးမူးနေမိနေတယ် နင်ငါ့ကိုခေါ်တဲ့နာမည်လေးငါအရမ်းသဘောကျခဲ့တာစမတ်သစ်လေးလိုနင်ခေါ်တဲ့ခါဆိုရင်မှာငါ့မှာပြုံးဖီးလို ငါမရှိတော့လဲနင့်တွက်ကဘာမှဖစ်မှာမဟုပါဘူးမလား ငါနင့်ကိုနောက်ဆုံးနေနဲ့စကားလေးတခွန်းပြောခဲ့ချင်တယ်(ငါနင့်ကိုအရမ်းချစ်တယ်🥺)"
+            }
+        ];
+
+        function openGift(index) {
+            const data = giftData[index];
+            document.getElementById('display-img').src = data.img;
+            document.getElementById('display-wish').innerHTML = data.wish;
+            
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+        }
+
+        function goBack() {
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page1').classList.remove('hidden');
+        }
+
+        // Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
